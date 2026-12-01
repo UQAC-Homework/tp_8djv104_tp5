@@ -5,7 +5,7 @@
 #include "GameplayGameMode.generated.h"
 
 UCLASS()
-class TP_8DJV104_TP4_API AGameplayGameMode : public AGameModeBase
+class TP_8DJV104_TP5_API AGameplayGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 

@@ -1,15 +1,15 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
 
-#include "tp_8djv104_tp4PlayerController.h"
+#include "tp_8djv104_tp5PlayerController.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
 #include "InputMappingContext.h"
 #include "Blueprint/UserWidget.h"
-#include "tp_8djv104_tp4.h"
+#include "tp_8djv104_tp5.h"
 #include "Widgets/Input/SVirtualJoystick.h"
 
-void Atp_8djv104_tp4PlayerController::BeginPlay()
+void Atp_8djv104_tp5PlayerController::BeginPlay()
 {
 	Super::BeginPlay();
 
@@ -26,14 +26,14 @@ void Atp_8djv104_tp4PlayerController::BeginPlay()
 
 		} else {
 
-			UE_LOG(Logtp_8djv104_tp4, Error, TEXT("Could not spawn mobile controls widget."));
+			UE_LOG(Logtp_8djv104_tp5, Error, TEXT("Could not spawn mobile controls widget."));
 
 		}
 
 	}
 }
 
-void Atp_8djv104_tp4PlayerController::SetupInputComponent()
+void Atp_8djv104_tp5PlayerController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
 
@@ -60,7 +60,7 @@ void Atp_8djv104_tp4PlayerController::SetupInputComponent()
 	}
 }
 
-bool Atp_8djv104_tp4PlayerController::ShouldUseTouchControls() const
+bool Atp_8djv104_tp5PlayerController::ShouldUseTouchControls() const
 {
 	// are we on a mobile platform? Should we force touch?
 	return SVirtualJoystick::ShouldDisplayTouchInterface() || bForceTouchControls;

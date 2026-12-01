@@ -7,7 +7,7 @@
 #include "LobbyWidget.generated.h"
 
 UCLASS()
-class TP_8DJV104_TP4_API ULobbyWidget : public UUserWidget
+class TP_8DJV104_TP5_API ULobbyWidget : public UUserWidget
 {
 	GENERATED_BODY()
 

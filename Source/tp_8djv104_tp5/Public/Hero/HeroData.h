@@ -6,7 +6,7 @@
 
 /// Data related to a hero
 UCLASS()
-class TP_8DJV104_TP4_API UHeroData : public UPrimaryDataAsset
+class TP_8DJV104_TP5_API UHeroData : public UPrimaryDataAsset
 {
 	GENERATED_BODY()
 

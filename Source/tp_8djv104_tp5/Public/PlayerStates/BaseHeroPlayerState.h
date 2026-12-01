@@ -10,7 +10,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHeroChanged, const ABaseHeroPlay
 
 /// State containing all information related to heroes
 UCLASS()
-class TP_8DJV104_TP4_API ABaseHeroPlayerState : public APlayerState
+class TP_8DJV104_TP5_API ABaseHeroPlayerState : public APlayerState
 {
 	GENERATED_BODY()
 

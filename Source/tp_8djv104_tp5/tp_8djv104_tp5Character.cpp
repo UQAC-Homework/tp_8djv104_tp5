@@ -1,6 +1,6 @@
 // Copyright Epic Games, Inc. All Rights Reserved.
 
-#include "tp_8djv104_tp4Character.h"
+#include "tp_8djv104_tp5Character.h"
 #include "Engine/LocalPlayer.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -10,9 +10,9 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
-#include "tp_8djv104_tp4.h"
+#include "tp_8djv104_tp5.h"
 
-Atp_8djv104_tp4Character::Atp_8djv104_tp4Character()
+Atp_8djv104_tp5Character::Atp_8djv104_tp5Character()
 {
 	// Set size for collision capsule
 	GetCapsuleComponent()->InitCapsuleSize(42.f, 96.0f);
@@ -50,7 +50,7 @@ Atp_8djv104_tp4Character::Atp_8djv104_tp4Character()
 	// are set in the derived blueprint asset named ThirdPersonCharacter (to avoid direct content references in C++)
 }
 
-void Atp_8djv104_tp4Character::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+void Atp_8djv104_tp5Character::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	// Set up action bindings
 	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent)) {
@@ -60,19 +60,19 @@ void Atp_8djv104_tp4Character::SetupPlayerInputComponent(UInputComponent* Player
 		EnhancedInputComponent->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
 
 		// Moving
-		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &Atp_8djv104_tp4Character::Move);
-		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &Atp_8djv104_tp4Character::Look);
+		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &Atp_8djv104_tp5Character::Move);
+		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &Atp_8djv104_tp5Character::Look);
 
 		// Looking
-		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &Atp_8djv104_tp4Character::Look);
+		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &Atp_8djv104_tp5Character::Look);
 	}
 	else
 	{
-		UE_LOG(Logtp_8djv104_tp4, Error, TEXT("'%s' Failed to find an Enhanced Input component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
+		UE_LOG(Logtp_8djv104_tp5, Error, TEXT("'%s' Failed to find an Enhanced Input component! This template is built to use the Enhanced Input system. If you intend to use the legacy system, then you will need to update this C++ file."), *GetNameSafe(this));
 	}
 }
 
-void Atp_8djv104_tp4Character::Move(const FInputActionValue& Value)
+void Atp_8djv104_tp5Character::Move(const FInputActionValue& Value)
 {
 	// input is a Vector2D
 	FVector2D MovementVector = Value.Get<FVector2D>();
@@ -81,7 +81,7 @@ void Atp_8djv104_tp4Character::Move(const FInputActionValue& Value)
 	DoMove(MovementVector.X, MovementVector.Y);
 }
 
-void Atp_8djv104_tp4Character::Look(const FInputActionValue& Value)
+void Atp_8djv104_tp5Character::Look(const FInputActionValue& Value)
 {
 	// input is a Vector2D
 	FVector2D LookAxisVector = Value.Get<FVector2D>();
@@ -90,7 +90,7 @@ void Atp_8djv104_tp4Character::Look(const FInputActionValue& Value)
 	DoLook(LookAxisVector.X, LookAxisVector.Y);
 }
 
-void Atp_8djv104_tp4Character::DoMove(float Right, float Forward)
+void Atp_8djv104_tp5Character::DoMove(float Right, float Forward)
 {
 	if (GetController() != nullptr)
 	{
@@ -110,7 +110,7 @@ void Atp_8djv104_tp4Character::DoMove(float Right, float Forward)
 	}
 }
 
-void Atp_8djv104_tp4Character::DoLook(float Yaw, float Pitch)
+void Atp_8djv104_tp5Character::DoLook(float Yaw, float Pitch)
 {
 	if (GetController() != nullptr)
 	{
@@ -120,13 +120,13 @@ void Atp_8djv104_tp4Character::DoLook(float Yaw, float Pitch)
 	}
 }
 
-void Atp_8djv104_tp4Character::DoJumpStart()
+void Atp_8djv104_tp5Character::DoJumpStart()
 {
 	// signal the character to jump
 	Jump();
 }
 
-void Atp_8djv104_tp4Character::DoJumpEnd()
+void Atp_8djv104_tp5Character::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();

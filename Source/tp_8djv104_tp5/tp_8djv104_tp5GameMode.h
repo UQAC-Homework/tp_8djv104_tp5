@@ -4,20 +4,20 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
-#include "tp_8djv104_tp4GameMode.generated.h"
+#include "tp_8djv104_tp5GameMode.generated.h"
 
 /**
  *  Simple GameMode for a third person game
  */
 UCLASS(abstract)
-class Atp_8djv104_tp4GameMode : public AGameModeBase
+class Atp_8djv104_tp5GameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 
 public:
 	
 	/** Constructor */
-	Atp_8djv104_tp4GameMode();
+	Atp_8djv104_tp5GameMode();
 };
 
 

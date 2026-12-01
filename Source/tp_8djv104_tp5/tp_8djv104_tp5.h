@@ -5,4 +5,4 @@
 #include "CoreMinimal.h"
 
 /** Main log category used across the project */
-DECLARE_LOG_CATEGORY_EXTERN(Logtp_8djv104_tp4, Log, All);
+DECLARE_LOG_CATEGORY_EXTERN(Logtp_8djv104_tp5, Log, All);

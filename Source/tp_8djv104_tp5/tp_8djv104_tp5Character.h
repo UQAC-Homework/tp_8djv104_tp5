@@ -5,7 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
-#include "tp_8djv104_tp4Character.generated.h"
+#include "tp_8djv104_tp5Character.generated.h"
 
 class USpringArmComponent;
 class UCameraComponent;
@@ -19,7 +19,7 @@ DECLARE_LOG_CATEGORY_EXTERN(LogTemplateCharacter, Log, All);
  *  Implements a controllable orbiting camera
  */
 UCLASS(abstract)
-class Atp_8djv104_tp4Character : public ACharacter
+class Atp_8djv104_tp5Character : public ACharacter
 {
 	GENERATED_BODY()
 
@@ -52,7 +52,7 @@ protected:
 public:
 
 	/** Constructor */
-	Atp_8djv104_tp4Character();	
+	Atp_8djv104_tp5Character();	
 
 protected:
 

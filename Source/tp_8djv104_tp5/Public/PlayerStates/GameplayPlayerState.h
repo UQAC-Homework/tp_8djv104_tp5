@@ -5,7 +5,7 @@
 #include "GameplayPlayerState.generated.h"
 
 UCLASS()
-class TP_8DJV104_TP4_API AGameplayPlayerState : public ABaseHeroPlayerState
+class TP_8DJV104_TP5_API AGameplayPlayerState : public ABaseHeroPlayerState
 {
 	GENERATED_BODY()
 };

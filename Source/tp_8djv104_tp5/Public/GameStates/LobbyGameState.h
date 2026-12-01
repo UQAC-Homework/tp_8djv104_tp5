@@ -9,7 +9,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerJoined, const APlayerState*
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnPlayerLeft, const APlayerState*, PlayerState);
 
 UCLASS()
-class TP_8DJV104_TP4_API ALobbyGameState : public AGameStateBase
+class TP_8DJV104_TP5_API ALobbyGameState : public AGameStateBase
 {
 	GENERATED_BODY()
 

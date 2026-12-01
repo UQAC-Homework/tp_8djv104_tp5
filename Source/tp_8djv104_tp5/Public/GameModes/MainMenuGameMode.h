@@ -5,7 +5,7 @@
 #include "MainMenuGameMode.generated.h"
 
 UCLASS()
-class TP_8DJV104_TP4_API AMainMenuGameMode : public AGameModeBase
+class TP_8DJV104_TP5_API AMainMenuGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 };

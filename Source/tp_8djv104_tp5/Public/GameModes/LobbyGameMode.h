@@ -6,7 +6,7 @@
 #include "LobbyGameMode.generated.h"
 
 UCLASS()
-class TP_8DJV104_TP4_API ALobbyGameMode : public AGameModeBase
+class TP_8DJV104_TP5_API ALobbyGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 

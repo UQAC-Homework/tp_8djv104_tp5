@@ -2,9 +2,9 @@
 
 using UnrealBuildTool;
 
-public class tp_8djv104_tp4 : ModuleRules
+public class tp_8djv104_tp5 : ModuleRules
 {
-	public tp_8djv104_tp4(ReadOnlyTargetRules Target) : base(Target)
+	public tp_8djv104_tp5(ReadOnlyTargetRules Target) : base(Target)
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 
@@ -25,7 +25,7 @@ public class tp_8djv104_tp4 : ModuleRules
 		PrivateDependencyModuleNames.AddRange(new string[] { });
 
 		PublicIncludePaths.AddRange(new string[] {
-			"tp_8djv104_tp4",
+			"tp_8djv104_tp5",
 		});
 
 		// Uncomment if you are using Slate UI

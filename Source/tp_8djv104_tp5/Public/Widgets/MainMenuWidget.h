@@ -5,7 +5,7 @@
 #include "MainMenuWidget.generated.h"
 
 UCLASS()
-class TP_8DJV104_TP4_API UMainMenuWidget : public UUserWidget
+class TP_8DJV104_TP5_API UMainMenuWidget : public UUserWidget
 {
 	GENERATED_BODY()
 

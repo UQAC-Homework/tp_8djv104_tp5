@@ -8,7 +8,7 @@
 
 /// Class containing helper methods about heroes
 UCLASS()
-class TP_8DJV104_TP4_API UHeroLibrary : public UBlueprintFunctionLibrary
+class TP_8DJV104_TP5_API UHeroLibrary : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 

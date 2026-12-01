@@ -4,7 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
-#include "tp_8djv104_tp4PlayerController.generated.h"
+#include "tp_8djv104_tp5PlayerController.generated.h"
 
 class UInputMappingContext;
 class UUserWidget;
@@ -14,7 +14,7 @@ class UUserWidget;
  *  Manages input mappings
  */
 UCLASS(abstract)
-class Atp_8djv104_tp4PlayerController : public APlayerController
+class Atp_8djv104_tp5PlayerController : public APlayerController
 {
 	GENERATED_BODY()
 	

@@ -6,7 +6,7 @@
 
 /// State containing all information related to a player in the lobby
 UCLASS()
-class TP_8DJV104_TP4_API ALobbyPlayerState : public ABaseHeroPlayerState
+class TP_8DJV104_TP5_API ALobbyPlayerState : public ABaseHeroPlayerState
 {
 	GENERATED_BODY()
 	
