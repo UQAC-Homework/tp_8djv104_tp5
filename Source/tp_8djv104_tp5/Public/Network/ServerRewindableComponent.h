@@ -18,11 +18,19 @@ class TP_8DJV104_TP5_API UServerRewindableComponent : public UActorComponent
 
 	FTimerHandle UpdateTimerHandle;
 
+	mutable TWeakObjectPtr<UShapeComponent> ShapeComponent;
+
 	/// Maximum amount of seconds the rewind information is stored
 	UPROPERTY(EditAnywhere, Category=Rewind, meta=(ClampMin=0.1f))
 	double MaxRewindTime;
 
 	void UpdateRewind();
+
+	/// Gets the shape component targeted
+	UShapeComponent* GetShape() const;
+
+	/// Gets the  frames from the given timestamp
+	bool FindFramingSamples(const double Timestamp, FRewindCollider& OutPre, FRewindCollider& OutPost) const;
 
 public:
 	UServerRewindableComponent();
@@ -30,5 +38,5 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 	/// Queries the given test at the given timestamp
-	bool Query(double Timestamp, TFunctionRef<void ()> Test);
+	bool Query(const double Timestamp, const TFunctionRef<void(UShapeComponent&)>& Test) const;
 };

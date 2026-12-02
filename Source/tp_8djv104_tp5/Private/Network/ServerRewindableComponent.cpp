@@ -5,10 +5,27 @@
 
 void UServerRewindableComponent::UpdateRewind()
 {
+	const auto Shape = GetShape();
+
+	if (!Shape)
+		return;
+
+	const auto Data = FRewindCollider::Get(*Shape);
+
+	Buffer.Add(Data);
+}
+
+UShapeComponent* UServerRewindableComponent::GetShape() const
+{
+	auto Shape = ShapeComponent.Get();
+
+	if (Shape)
+		return Shape;
+
 	const auto Owner = GetOwner();
 	check(Owner);
 
-	const auto Shape = Owner->FindComponentByClass<UShapeComponent>();
+	Shape = Owner->FindComponentByClass<UShapeComponent>();
 
 	if (!Shape)
 	{
@@ -19,12 +36,44 @@ void UServerRewindableComponent::UpdateRewind()
 			*Owner->GetName(),
 			*UShapeComponent::StaticClass()->GetName()
 		)
-		return;
+		return nullptr;
 	}
 
-	const auto Data = FRewindCollider::Get(*Shape);
+	ShapeComponent = Shape;
+	return Shape;
+}
 
-	Buffer.Add(Data);
+bool UServerRewindableComponent::FindFramingSamples(
+	const double Timestamp,
+	FRewindCollider& OutPre,
+	FRewindCollider& OutPost
+) const
+{
+	const auto Count = Buffer.Num();
+
+	if (Count == 0)
+		return false;
+
+	for (auto i = 0; i < Count; ++i)
+	{
+		const auto& Current = Buffer[i];
+
+		if (Current.Timestamp > Timestamp)
+			continue;
+
+		OutPre = Current;
+
+		if (i > 0)
+			OutPost = Buffer[i - 1];
+		else
+			OutPost = Current;
+
+		return true;
+	}
+
+	OutPre = Buffer[Count - 1];
+	OutPost = Buffer[Count - 1];
+	return true;
 }
 
 UServerRewindableComponent::UServerRewindableComponent()
@@ -76,6 +125,33 @@ void UServerRewindableComponent::EndPlay(const EEndPlayReason::Type EndPlayReaso
 	Super::EndPlay(EndPlayReason);
 }
 
+bool UServerRewindableComponent::Query(const double Timestamp, const TFunctionRef<void(UShapeComponent&)>& Test) const
 {
-	
+	const auto Owner = GetOwner();
+
+	if (!Owner || !Owner->HasAuthority())
+		return false;
+
+	const auto Shape = GetShape();
+
+	if (!Shape)
+		return false;
+
+	auto PreSample = FRewindCollider();
+	auto PostSample = FRewindCollider();
+
+	if (!FindFramingSamples(Timestamp, PreSample, PostSample))
+		return false;
+
+	const auto Sample = FRewindCollider::Interpolate(PreSample, PostSample, Timestamp);
+
+	const auto CurrentSample = FRewindCollider::Get(*Shape);
+
+	FRewindCollider::Set(*Shape, Sample);
+
+	Test.operator()(*Shape);
+
+	FRewindCollider::Set(*Shape, CurrentSample);
+
+	return true;
 }
