@@ -2,7 +2,6 @@
 
 void ABaseHeroPlayerController::RequestWorldTime_Internal()
 {
-	UE_LOG(LogTemp, Warning, TEXT("[Clock] Client sending request"));
 	const auto World = GetWorld();
 	check(World);
 
@@ -11,7 +10,6 @@ void ABaseHeroPlayerController::RequestWorldTime_Internal()
 
 void ABaseHeroPlayerController::ServerRequestWorldTime_Implementation(double ClientTimestamp)
 {
-	UE_LOG(LogTemp, Warning, TEXT("[Clock] Server received request"));
 	const auto World = GetWorld();
 	check(World);
 
@@ -27,7 +25,6 @@ void ABaseHeroPlayerController::ClientUpdateWorldTime_Implementation(double Clie
 	check(World);
 
 	const auto RoundTripTime = World->GetTimeSeconds() - ClientTimestamp;
-	UE_LOG(LogTemp, Warning, TEXT("[Clock] Client received reply, RTT=%.1fms"), RoundTripTime * 1000.0);
 
 	RttCircularBuffer.Add(RoundTripTime);
 
