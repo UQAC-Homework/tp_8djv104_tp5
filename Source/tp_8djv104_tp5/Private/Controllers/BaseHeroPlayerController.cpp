@@ -1,6 +1,6 @@
-#include "Network/HeroPlayerController.h"
+#include "Controllers/BaseHeroPlayerController.h"
 
-void AHeroPlayerController::RequestWorldTime_Internal()
+void ABaseHeroPlayerController::RequestWorldTime_Internal()
 {
 	const auto World = GetWorld();
 	check(World);
@@ -8,7 +8,7 @@ void AHeroPlayerController::RequestWorldTime_Internal()
 	ServerRequestWorldTime(World->GetTimeSeconds());
 }
 
-void AHeroPlayerController::ServerRequestWorldTime_Implementation(double ClientTimestamp)
+void ABaseHeroPlayerController::ServerRequestWorldTime_Implementation(double ClientTimestamp)
 {
 	const auto World = GetWorld();
 	check(World);
@@ -19,7 +19,7 @@ void AHeroPlayerController::ServerRequestWorldTime_Implementation(double ClientT
 	);
 }
 
-void AHeroPlayerController::ClientUpdateWorldTime_Implementation(double ClientTimestamp, double ServerTimestamp)
+void ABaseHeroPlayerController::ClientUpdateWorldTime_Implementation(double ClientTimestamp, double ServerTimestamp)
 {
 	const auto World = GetWorld();
 	check(World);
@@ -36,14 +36,14 @@ void AHeroPlayerController::ClientUpdateWorldTime_Implementation(double ClientTi
 	ServerWorldTimeDelta = ServerTimestamp - ClientTimestamp - AdjustedRtt / 2.0f;
 }
 
-AHeroPlayerController::AHeroPlayerController()
+ABaseHeroPlayerController::ABaseHeroPlayerController()
 {
 	NetworkClockUpdateFrequency = 1.0f;
 	RttCircularBuffer = TArray<float>();
 	RttCircularBuffer.Reserve(RttBufferMaxSize);
 }
 
-void AHeroPlayerController::PostNetInit()
+void ABaseHeroPlayerController::PostNetInit()
 {
 	Super::PostNetInit();
 
@@ -64,18 +64,18 @@ void AHeroPlayerController::PostNetInit()
 	TimeManager.SetTimer(
 		TimerHandle,
 		this,
-		&AHeroPlayerController::RequestWorldTime_Internal,
+		&ABaseHeroPlayerController::RequestWorldTime_Internal,
 		NetworkClockUpdateFrequency,
 		true
 	);
 }
 
-double AHeroPlayerController::GetServerWorldTimeDelta() const
+double ABaseHeroPlayerController::GetServerWorldTimeDelta() const
 {
 	return ServerWorldTimeDelta;
 }
 
-double AHeroPlayerController::GetServerWorldTime() const
+double ABaseHeroPlayerController::GetServerWorldTime() const
 {
 	const auto World = GetWorld();
 	check(World);
@@ -83,7 +83,7 @@ double AHeroPlayerController::GetServerWorldTime() const
 	return World->GetTimeSeconds() + ServerWorldTimeDelta;
 }
 
-double AHeroPlayerController::GetRoundTripTime() const
+double ABaseHeroPlayerController::GetRoundTripTime() const
 {
 	const auto Count = RttCircularBuffer.Num();
 
@@ -106,7 +106,7 @@ double AHeroPlayerController::GetRoundTripTime() const
 	return AdjustedRtt;
 }
 
-bool AHeroPlayerController::IsClockSynchronized() const
+bool ABaseHeroPlayerController::IsClockSynchronized() const
 {
 	return true;
 }

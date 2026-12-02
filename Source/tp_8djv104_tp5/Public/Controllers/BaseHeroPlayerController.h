@@ -2,10 +2,10 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
-#include "HeroPlayerController.generated.h"
+#include "BaseHeroPlayerController.generated.h"
 
 UCLASS()
-class TP_8DJV104_TP5_API AHeroPlayerController : public APlayerController
+class TP_8DJV104_TP5_API ABaseHeroPlayerController : public APlayerController
 {
 	GENERATED_BODY()
 
@@ -25,7 +25,7 @@ class TP_8DJV104_TP5_API AHeroPlayerController : public APlayerController
 	void ClientUpdateWorldTime(double ClientTimestamp, double ServerTimestamp);
 
 public:
-	AHeroPlayerController();
+	ABaseHeroPlayerController();
 	virtual void PostNetInit() override;
 
 	/// Gets the delta of world times between the server and the client
