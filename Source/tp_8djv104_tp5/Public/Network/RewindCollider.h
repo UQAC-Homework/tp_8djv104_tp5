@@ -9,7 +9,6 @@ struct FRewindCollider
 {
 	GENERATED_BODY()
 
-public:
 	/// Time in seconds since the start of the game
 	double Timestamp;
 
@@ -19,6 +18,7 @@ public:
 	/// Rotation of the collider at the instant
 	FQuat<FRotator::FReal> Rotation;
 
+public:
 	/// Gets the information of the given shape
 	static FRewindCollider Get(const UShapeComponent& Shape);
 };
