@@ -14,9 +14,13 @@ FRewindCollider FRewindCollider::Get(const UShapeComponent& Shape)
 
 void FRewindCollider::Set(UShapeComponent& Shape, const FRewindCollider& Data)
 {
-	const auto [_, Location, Rotation] = Data;
-
-	Shape.SetWorldLocationAndRotationNoPhysics(Location, Rotation);
+	Shape.SetWorldLocationAndRotation(
+		Data.Location,
+		Data.Rotation,
+		false,
+		nullptr,
+		ETeleportType::TeleportPhysics
+	);
 }
 
 FRewindCollider FRewindCollider::Interpolate(const FRewindCollider& A, const FRewindCollider& B, float Timestamp)
