@@ -4,6 +4,7 @@
 #include "GameFramework/PlayerController.h"
 #include "BaseHeroPlayerController.generated.h"
 
+/// Player controller handling all behaviors of the player hero
 UCLASS()
 class TP_8DJV104_TP5_API ABaseHeroPlayerController : public APlayerController
 {
