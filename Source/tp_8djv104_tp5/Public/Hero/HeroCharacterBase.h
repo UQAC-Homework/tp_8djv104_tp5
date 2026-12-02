@@ -21,4 +21,11 @@ public:
 	/** Handles look inputs from either controls or UI interfaces */
 	UFUNCTION(BlueprintCallable, Category="Input")
 	virtual void DoLook(float Yaw, float Pitch);
+
+	UFUNCTION(BlueprintCallable, Category="Input")
+	virtual void DoFire(FVector StartLocation, FVector EndLocation);
+
+protected:
+	/// Called when this hero hits another actor
+	virtual void OnFireHit(AActor* Actor);
 };

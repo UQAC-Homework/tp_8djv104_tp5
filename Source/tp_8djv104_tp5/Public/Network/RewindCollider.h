@@ -16,7 +16,7 @@ struct FRewindCollider
 	FVector Location;
 
 	/// Rotation of the collider at the instant
-	FQuat<FRotator::FReal> Rotation;
+	FQuat Rotation;
 
 public:
 	/// Gets the information of the given shape
