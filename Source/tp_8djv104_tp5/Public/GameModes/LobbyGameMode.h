@@ -10,6 +10,13 @@ class TP_8DJV104_TP5_API ALobbyGameMode : public AGameModeBase
 {
 	GENERATED_BODY()
 
+	/// Defines if a countdown has been started
+	bool HasStartedCountdown;
+
+	/// Duration of the countdown in seconds
+	UPROPERTY(EditDefaultsOnly, Category=Game, meta=(ClampMin=5))
+	double CountdownDuration;
+
 	UPROPERTY(EditDefaultsOnly, Category=Hero)
 	TObjectPtr<UDataTable> HeroesTable;
 
@@ -40,4 +47,7 @@ protected:
 
 	/// Triggers the game to start
 	virtual void StartGame() const;
+
+	/// Attempts to start the countdown
+	virtual void TryStartCountdown();
 };

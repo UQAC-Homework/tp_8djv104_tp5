@@ -7,8 +7,11 @@
 ALobbyGameMode::ALobbyGameMode()
 {
 	GameStateClass = ALobbyGameState::StaticClass();
+	HasStartedCountdown = false;
+
 	bUseSeamlessTravel = true;
 	MinimumPlayerCount = 2;
+	CountdownDuration = 30.0f;
 }
 
 void ALobbyGameMode::InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage)
@@ -87,8 +90,47 @@ void ALobbyGameMode::StartGame() const
 	World->ServerTravel(Cmd);
 }
 
+void ALobbyGameMode::TryStartCountdown()
+{
+	if (HasStartedCountdown)
+		return;
+
+	const auto GameState = GetGameState<ALobbyGameState>();
+
+	if (!GameState)
+	{
+		UE_LOGF(
+			LogGameMode,
+			Error,
+			"Game mode '%ls' must have an instance of '%ls'.",
+			*ALobbyGameMode::StaticClass()->GetName(),
+			*ALobbyGameState::StaticClass()->GetName()
+		);
+		return;
+	}
+	
+	const auto World = GetWorld();
+	check(World);
+	
+	auto& TimerManager = World->GetTimerManager();
+	
+	FTimerHandle CountdownTimer;
+	TimerManager.SetTimer(
+		CountdownTimer,
+		this,
+		&ALobbyGameMode::StartGame,
+		CountdownDuration,
+		false
+	);
+
+	GameState->StartCountdown(CountdownDuration);
+	HasStartedCountdown = true;
+}
+
 void ALobbyGameMode::TryStartGame()
 {
+	TryStartCountdown();
+
 	if (!CanStartGame())
 		return;
 

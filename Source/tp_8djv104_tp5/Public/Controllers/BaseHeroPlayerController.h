@@ -14,7 +14,8 @@ class TP_8DJV104_TP5_API ABaseHeroPlayerController : public APlayerController
 	static constexpr TArray<float>::SizeType RttBufferMaxSize = 10;
 
 	double ServerWorldTimeDelta = 0.0f;
-	TArray<float> RttCircularBuffer;
+	TArray<double> RttCircularBuffer;
+	bool bIsClockSynchronized;
 
 	/// Requests an update on the world time to the server
 	void RequestWorldTime_Internal();

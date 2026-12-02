@@ -2,6 +2,7 @@
 
 void ABaseHeroPlayerController::RequestWorldTime_Internal()
 {
+	UE_LOG(LogTemp, Warning, TEXT("[Clock] Client sending request"));
 	const auto World = GetWorld();
 	check(World);
 
@@ -10,6 +11,7 @@ void ABaseHeroPlayerController::RequestWorldTime_Internal()
 
 void ABaseHeroPlayerController::ServerRequestWorldTime_Implementation(double ClientTimestamp)
 {
+	UE_LOG(LogTemp, Warning, TEXT("[Clock] Server received request"));
 	const auto World = GetWorld();
 	check(World);
 
@@ -25,6 +27,7 @@ void ABaseHeroPlayerController::ClientUpdateWorldTime_Implementation(double Clie
 	check(World);
 
 	const auto RoundTripTime = World->GetTimeSeconds() - ClientTimestamp;
+	UE_LOG(LogTemp, Warning, TEXT("[Clock] Client received reply, RTT=%.1fms"), RoundTripTime * 1000.0);
 
 	RttCircularBuffer.Add(RoundTripTime);
 
@@ -33,14 +36,16 @@ void ABaseHeroPlayerController::ClientUpdateWorldTime_Implementation(double Clie
 	if (RttCircularBuffer.Num() == RttBufferMaxSize)
 		RttCircularBuffer.RemoveAt(0);
 
-	ServerWorldTimeDelta = ServerTimestamp - ClientTimestamp - AdjustedRtt / 2.0f;
+	ServerWorldTimeDelta = ServerTimestamp - ClientTimestamp - AdjustedRtt / 2.0;
+	bIsClockSynchronized = true;
 }
 
 ABaseHeroPlayerController::ABaseHeroPlayerController()
 {
 	NetworkClockUpdateFrequency = 1.0f;
-	RttCircularBuffer = TArray<float>();
+	RttCircularBuffer = TArray<double>();
 	RttCircularBuffer.Reserve(RttBufferMaxSize);
+	bIsClockSynchronized = false;
 }
 
 void ABaseHeroPlayerController::PostNetInit()
@@ -108,5 +113,8 @@ double ABaseHeroPlayerController::GetRoundTripTime() const
 
 bool ABaseHeroPlayerController::IsClockSynchronized() const
 {
-	return true;
+	if (GetLocalRole() == ROLE_Authority)
+		return true;
+
+	return bIsClockSynchronized;
 }
