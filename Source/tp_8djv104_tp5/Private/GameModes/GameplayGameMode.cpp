@@ -17,14 +17,11 @@ UClass* AGameplayGameMode::GetDefaultPawnClassForController_Implementation(ACont
 
 	FHeroRowData Row;
 
-	const auto FoundHero = UHeroLibrary::FindHeroRowByTag(
-		HeroesTable,
-		HeroTag,
-		Row
-	);
-
-	if (!FoundHero)
-		return Super::GetDefaultPawnClassForController_Implementation(InController);
+	if (!UHeroLibrary::FindHeroRowByTag(HeroesTable, HeroTag, Row))
+	{
+		if (!UHeroLibrary::GetDefaultHero(HeroesTable, Row))
+			return Super::GetDefaultPawnClassForController_Implementation(InController);
+	}
 
 	const auto Data = Row.Data;
 

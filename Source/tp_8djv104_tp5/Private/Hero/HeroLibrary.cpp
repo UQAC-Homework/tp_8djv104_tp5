@@ -24,3 +24,22 @@ bool UHeroLibrary::FindHeroRowByTag(const UDataTable* Table, const FGameplayTag 
 
 	return false;
 }
+
+bool UHeroLibrary::GetDefaultHero(const UDataTable* Table, FHeroRowData& OutRow)
+{
+	if (!Table)
+		return false;
+	
+	for (const TPair<FName, uint8*>& Pair : Table->GetRowMap())
+	{
+		const auto Row = reinterpret_cast<const FHeroRowData*>(Pair.Value);
+
+		if (!Row)
+			continue;
+		
+		OutRow = *Row;
+		return true;
+	}
+
+	return false;
+}
