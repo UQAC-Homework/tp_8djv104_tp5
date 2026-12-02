@@ -11,7 +11,7 @@ struct FRewindCollider
 
 public:
 	/// Time in seconds since the start of the game
-	double Time;
+	double Timestamp;
 
 	/// Location of the collider at the instant
 	FVector Location;
