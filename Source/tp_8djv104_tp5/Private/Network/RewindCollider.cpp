@@ -2,10 +2,14 @@
 
 FRewindCollider FRewindCollider::Get(const UShapeComponent& Shape)
 {
+	const auto World = Shape.GetWorld();
+	check(World);
+
+	const auto Timestamp = World->GetTimeSeconds();
 	const auto Location = Shape.GetComponentLocation();
 	const auto Rotation = Shape.GetComponentRotation().Quaternion();
 
-	return FRewindCollider(0, Location, Rotation);
+	return FRewindCollider(Timestamp, Location, Rotation);
 }
 
 void FRewindCollider::Set(UShapeComponent& Shape, const FRewindCollider& Data)
