@@ -17,7 +17,7 @@ public:
 	FVector Location;
 
 	/// Rotation of the collider at the instant
-	FRotator Rotation;
+	FQuat<FRotator::FReal> Rotation;
 
 	/// Gets the information of the given shape
 	static FRewindCollider Get(const UShapeComponent& Shape);
