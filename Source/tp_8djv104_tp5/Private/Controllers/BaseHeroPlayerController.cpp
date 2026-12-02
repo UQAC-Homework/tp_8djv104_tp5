@@ -13,7 +13,7 @@ void ABaseHeroPlayerController::ServerRequestWorldTime_Implementation(double Cli
 	const auto World = GetWorld();
 	check(World);
 
-	ClientUpdateWorldTime_Implementation(
+	ClientUpdateWorldTime(
 		ClientTimestamp,
 		World->GetTimeSeconds()
 	);
@@ -80,7 +80,7 @@ double ABaseHeroPlayerController::GetServerWorldTime() const
 	const auto World = GetWorld();
 	check(World);
 
-	return World->GetTimeSeconds() + ServerWorldTimeDelta;
+	return World->GetTimeSeconds() + GetServerWorldTimeDelta();
 }
 
 double ABaseHeroPlayerController::GetRoundTripTime() const
