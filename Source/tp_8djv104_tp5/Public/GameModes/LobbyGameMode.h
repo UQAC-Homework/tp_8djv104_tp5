@@ -37,4 +37,7 @@ public:
 protected:
 	/// Checks if a game is ready to be started
 	virtual bool CanStartGame();
+
+	/// Triggers the game to start
+	virtual void StartGame() const;
 };

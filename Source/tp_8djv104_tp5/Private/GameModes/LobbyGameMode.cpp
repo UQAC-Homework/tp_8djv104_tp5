@@ -64,11 +64,8 @@ bool ALobbyGameMode::CanStartGame()
 	return true;
 }
 
-void ALobbyGameMode::TryStartGame()
+void ALobbyGameMode::StartGame() const
 {
-	if (!CanStartGame())
-		return;
-
 	if (GameLevel.IsNull())
 	{
 		UE_LOG(
@@ -88,4 +85,12 @@ void ALobbyGameMode::TryStartGame()
 	Cmd += FString("?listen");
 
 	World->ServerTravel(Cmd);
+}
+
+void ALobbyGameMode::TryStartGame()
+{
+	if (!CanStartGame())
+		return;
+
+	StartGame();
 }
