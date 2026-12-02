@@ -29,7 +29,7 @@ void UServerRewindableComponent::UpdateRewind()
 
 UServerRewindableComponent::UServerRewindableComponent()
 {
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = false;
 	MaxRewindTime = 0.5f;
 
 	UpdateTimerHandle = FTimerHandle();
