@@ -27,6 +27,7 @@ class TP_8DJV104_TP5_API UServerRewindableComponent : public UActorComponent
 public:
 	UServerRewindableComponent();
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 	/// Queries the given test at the given timestamp
 	bool Query(double Timestamp, TFunctionRef<void ()> Test);

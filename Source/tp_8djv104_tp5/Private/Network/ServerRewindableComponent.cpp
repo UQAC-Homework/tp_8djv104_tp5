@@ -64,6 +64,19 @@ void UServerRewindableComponent::BeginPlay()
 }
 
 bool UServerRewindableComponent::Query(double Timestamp, TFunctionRef<void()> Test)
+void UServerRewindableComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	const auto World = GetWorld();
+
+	if (World)
+	{
+		auto& TimerManager = World->GetTimerManager();
+		TimerManager.ClearTimer(UpdateTimerHandle);
+	}
+
+	Super::EndPlay(EndPlayReason);
+}
+
 {
 	
 }
