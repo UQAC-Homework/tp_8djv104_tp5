@@ -1,8 +1,12 @@
 #include "Hero/HeroCharacterBase.h"
 
+#include "Network/ServerRewindableComponent.h"
+
 AHeroCharacterBase::AHeroCharacterBase()
 {
 	PrimaryActorTick.bCanEverTick = true;
+
+	const auto Rewind = CreateDefaultSubobject<UServerRewindableComponent>(TEXT("Rewind"));
 }
 
 void AHeroCharacterBase::DoMove(const float Right, const float Forward)

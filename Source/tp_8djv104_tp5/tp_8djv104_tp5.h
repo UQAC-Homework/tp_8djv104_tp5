@@ -6,3 +6,6 @@
 
 /** Main log category used across the project */
 DECLARE_LOG_CATEGORY_EXTERN(Logtp_8djv104_tp5, Log, All);
+
+/// Log category used for rewinds
+DECLARE_LOG_CATEGORY_EXTERN(LogRewind, Log, All);

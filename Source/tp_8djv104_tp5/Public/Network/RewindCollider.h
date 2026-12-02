@@ -1,0 +1,24 @@
+#pragma once
+
+#include "Components/ShapeComponent.h"
+#include "RewindCollider.generated.h"
+
+/// Structure holding the information about a collider in time
+USTRUCT(BlueprintType)
+struct FRewindCollider
+{
+	GENERATED_BODY()
+
+public:
+	/// Time in seconds since the start of the game
+	double Time;
+
+	/// Location of the collider at the instant
+	FVector Location;
+
+	/// Rotation of the collider at the instant
+	FRotator Rotation;
+
+	/// Gets the information of the given shape
+	static FRewindCollider Get(const UShapeComponent& Shape);
+};

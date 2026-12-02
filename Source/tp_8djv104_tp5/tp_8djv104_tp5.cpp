@@ -6,3 +6,4 @@
 IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, tp_8djv104_tp5, "tp_8djv104_tp5" );
 
 DEFINE_LOG_CATEGORY(Logtp_8djv104_tp5)
+DEFINE_LOG_CATEGORY(LogRewind)
