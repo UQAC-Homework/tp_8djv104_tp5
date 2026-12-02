@@ -21,4 +21,10 @@ struct FRewindCollider
 public:
 	/// Gets the information of the given shape
 	static FRewindCollider Get(const UShapeComponent& Shape);
+
+	/// Sets the information of the given shape to the ones from the given data
+	static void Set(UShapeComponent& Shape, const FRewindCollider& Data);
+
+	/// Interpolates between the given instances for the given timestamp
+	static FRewindCollider Interpolate(const FRewindCollider& A, const FRewindCollider& B, float Timestamp);
 };

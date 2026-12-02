@@ -63,7 +63,6 @@ void UServerRewindableComponent::BeginPlay()
 	Buffer = TCircularHistoryBuffer<FRewindCollider>(Capacity);
 }
 
-bool UServerRewindableComponent::Query(double Timestamp, TFunctionRef<void()> Test)
 void UServerRewindableComponent::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
 	const auto World = GetWorld();

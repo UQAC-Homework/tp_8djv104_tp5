@@ -7,3 +7,25 @@ FRewindCollider FRewindCollider::Get(const UShapeComponent& Shape)
 
 	return FRewindCollider(0, Location, Rotation);
 }
+
+void FRewindCollider::Set(UShapeComponent& Shape, const FRewindCollider& Data)
+{
+	const auto [_, Location, Rotation] = Data;
+
+	Shape.SetWorldLocationAndRotationNoPhysics(Location, Rotation);
+}
+
+FRewindCollider FRewindCollider::Interpolate(const FRewindCollider& A, const FRewindCollider& B, float Timestamp)
+{
+	const double Span = B.Timestamp - A.Timestamp;
+
+	if (Span <= KINDA_SMALL_NUMBER)
+		return A;
+
+	const double Alpha = FMath::Clamp((Timestamp - A.Timestamp) / Span, 0.0, 1.0);
+
+	const auto Location = FMath::Lerp(A.Location, B.Location, Alpha);
+	const auto Rotation = FQuat::Slerp(A.Rotation, B.Rotation, Alpha);
+
+	return FRewindCollider(Timestamp, Location, Rotation);
+}
