@@ -38,5 +38,5 @@ public:
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 	/// Queries the given test at the given timestamp
-	bool Query(const double Timestamp, const TFunctionRef<void(UShapeComponent&)>& Test) const;
+	bool Query(const double Timestamp, const TFunctionRef<bool(UShapeComponent&)>& Test) const;
 };

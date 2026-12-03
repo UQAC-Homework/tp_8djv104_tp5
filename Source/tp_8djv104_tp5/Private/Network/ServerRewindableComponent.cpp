@@ -126,6 +126,7 @@ void UServerRewindableComponent::EndPlay(const EEndPlayReason::Type EndPlayReaso
 }
 
 bool UServerRewindableComponent::Query(const double Timestamp, const TFunctionRef<void(UShapeComponent&)>& Test) const
+bool UServerRewindableComponent::Query(const double Timestamp, const TFunctionRef<bool(UShapeComponent&)>& Test) const
 {
 	const auto Owner = GetOwner();
 
@@ -149,9 +150,9 @@ bool UServerRewindableComponent::Query(const double Timestamp, const TFunctionRe
 
 	FRewindCollider::Set(*Shape, Sample);
 
-	Test.operator()(*Shape);
+	const auto Success = Test.operator()(*Shape);
 
 	FRewindCollider::Set(*Shape, CurrentSample);
 
-	return true;
+	return Success;
 }
