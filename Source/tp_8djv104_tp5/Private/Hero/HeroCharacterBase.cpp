@@ -1,7 +1,125 @@
 #include "Hero/HeroCharacterBase.h"
 
+#include "tp_8djv104_tp5.h"
 #include "Controllers/BaseHeroPlayerController.h"
 #include "Network/ServerRewindableComponent.h"
+
+void AHeroCharacterBase::Server_ConfirmShot_Implementation(
+	const FVector& Start,
+	const FVector& End,
+	const AActor* HitActor,
+	const double Timestamp
+)
+{
+	ProcessFireHit(Start, End, HitActor, Timestamp);
+}
+
+void AHeroCharacterBase::ProcessFireHit(
+	const FVector& Start,
+	const FVector& End,
+	const AActor* HitActor,
+	const double Timestamp
+)
+{
+	// Server-only
+	if (!HasAuthority())
+	{
+		Server_ConfirmShot(Start, End, HitActor, Timestamp);
+		return;
+	}
+
+	if (!HitActor)
+	{
+		UE_LOG(
+			LogHit,
+			Warning,
+			TEXT("Target actor was not found.")
+		);
+		return;
+	}
+
+	const auto Rewind = HitActor->FindComponentByClass<UServerRewindableComponent>();
+
+	if (!Rewind)
+	{
+		UE_LOGF(
+			LogHit,
+			Warning,
+			"Could not find the component '%ls' on the actor '%ls'.",
+			*UServerRewindableComponent::StaticClass()->GetName(),
+			*HitActor->GetName()
+		);
+		return;
+	}
+
+	// Is origin position legit?
+	// Was the shot from the future?
+	if (!Rewind->IsWithinRange(Timestamp))
+	{
+		UE_LOG(
+			LogHit,
+			Display,
+			TEXT("Hit was triggered outside of the available rewind range.")
+		);
+		return;
+	}
+
+	// Was truly a hit?
+	const auto bWasHit = Rewind->Query(Timestamp, [this, Start, End, HitActor](auto& Shape)
+	{
+		const auto World = GetWorld();
+		check(World);
+
+		FHitResult Hit;
+
+		FCollisionQueryParams Params = FCollisionQueryParams(
+			FName(TEXT("FireTrace")),
+			true,
+			this
+		);
+
+		bool bHit = World->LineTraceSingleByChannel(
+			Hit,
+			Start,
+			End,
+			ECC_WorldDynamic,
+			Params
+		);
+
+		if (!bHit || !Hit.bBlockingHit)
+			return false;
+
+		const auto Actor = Hit.GetActor();
+
+		if (Actor != HitActor)
+			return false;
+
+		return true;
+	});
+
+	if (!bWasHit)
+	{
+		UE_LOGF(
+			LogHit,
+			Display,
+			"Hit from '%ls' at '%f' did not hit '%ls'.",
+			*Start.ToString(),
+			Timestamp,
+			*HitActor->GetName()
+		);
+		return;
+	}
+
+	if (GEngine)
+	{
+		GEngine->AddOnScreenDebugMessage(
+			-1,
+			1,
+			FColor::Green,
+			TEXT("HIT!")
+		);
+	}
+}
 
 AHeroCharacterBase::AHeroCharacterBase()
 {
@@ -81,11 +199,6 @@ void AHeroCharacterBase::DoFire(const FVector StartLocation, const FVector EndLo
 
 	const auto Actor = Hit.GetActor();
 
-	OnFireHit(Actor);
-}
-
-void AHeroCharacterBase::OnFireHit(AActor* Actor)
-{
 	if (!Actor)
 		return;
 
@@ -100,6 +213,8 @@ void AHeroCharacterBase::OnFireHit(AActor* Actor)
 		return;
 
 	const auto ShotTime = Controller->GetServerWorldTime() - Controller->GetRoundTripTime() / 2;
+
+	ProcessFireHit(StartLocation, EndLocation, Actor, ShotTime);
 
 	GEngine->AddOnScreenDebugMessage(
 		-1,
