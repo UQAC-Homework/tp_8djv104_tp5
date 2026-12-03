@@ -112,11 +112,17 @@ void AHeroCharacterBase::ProcessFireHit(
 
 	if (GEngine)
 	{
+		const auto World = GetWorld();
+		check(World);
+
 		GEngine->AddOnScreenDebugMessage(
 			-1,
 			1,
 			FColor::Green,
-			TEXT("HIT!")
+			FString::Printf(
+				TEXT("Hit was confirmed from '%f' milliseconds ago."),
+				World->GetTimeSeconds() - Timestamp
+			)
 		);
 	}
 }
@@ -215,15 +221,4 @@ void AHeroCharacterBase::DoFire(const FVector StartLocation, const FVector EndLo
 	const auto ShotTime = Controller->GetServerWorldTime() - Controller->GetRoundTripTime() / 2;
 
 	ProcessFireHit(StartLocation, EndLocation, Actor, ShotTime);
-
-	GEngine->AddOnScreenDebugMessage(
-		-1,
-		1.f,
-		FColor::Green,
-		FString::Printf(
-			TEXT("Hit: %s at %f"),
-			*Actor->GetName(),
-			ShotTime
-		)
-	);
 }
