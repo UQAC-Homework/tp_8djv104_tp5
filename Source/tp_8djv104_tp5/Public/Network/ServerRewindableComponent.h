@@ -24,6 +24,10 @@ class TP_8DJV104_TP5_API UServerRewindableComponent : public UActorComponent
 	UPROPERTY(EditDefaultsOnly, Category=Rewind, meta=(ClampMin=0.1f))
 	double MaxRewindTime;
 
+	/// Defines if the component draws the rewind debugging shapes
+	UPROPERTY(EditDefaultsOnly, Category=Rewind)
+	bool bDrawRewindDebug;
+
 	void UpdateRewind();
 
 	/// Gets the shape component targeted

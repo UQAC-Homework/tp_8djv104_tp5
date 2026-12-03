@@ -1,5 +1,8 @@
 #include "Network/RewindCollider.h"
 
+#include "tp_8djv104_tp5.h"
+#include "Components/CapsuleComponent.h"
+
 FRewindCollider FRewindCollider::Get(const UShapeComponent& Shape)
 {
 	const auto World = Shape.GetWorld();
@@ -36,4 +39,34 @@ FRewindCollider FRewindCollider::Interpolate(const FRewindCollider& A, const FRe
 	const auto Rotation = FQuat::Slerp(A.Rotation, B.Rotation, Alpha);
 
 	return FRewindCollider(Timestamp, Location, Rotation);
+}
+
+void FRewindCollider::DrawDebug(const UShapeComponent* Shape, FColor Color) const
+{
+	if (!Shape)
+	{
+		UE_LOG(
+			LogRewind,
+			Warning,
+			TEXT("Tried to draw a debug shape, but no shape was provided.")
+		);
+		return;
+	}
+
+	const auto World = Shape->GetWorld();
+	check(World);
+
+	const auto Capsule = Cast<UCapsuleComponent>(Shape);
+
+	if (Capsule)
+	{
+		DrawDebugCapsule(
+			World,
+			Location,
+			Capsule->GetScaledCapsuleHalfHeight(),
+			Capsule->GetScaledCapsuleRadius(),
+			Rotation,
+			Color
+		);
+	}
 }

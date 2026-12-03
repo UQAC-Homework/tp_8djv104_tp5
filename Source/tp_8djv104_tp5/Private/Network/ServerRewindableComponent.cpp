@@ -80,6 +80,7 @@ UServerRewindableComponent::UServerRewindableComponent()
 {
 	PrimaryComponentTick.bCanEverTick = false;
 	MaxRewindTime = 0.5f;
+	bDrawRewindDebug = true;
 
 	UpdateTimerHandle = FTimerHandle();
 }
@@ -172,6 +173,12 @@ bool UServerRewindableComponent::Query(const double Timestamp, const TFunctionRe
 	const auto Success = Test.operator()(*Shape);
 
 	FRewindCollider::Set(*Shape, CurrentSample);
+
+	if (bDrawRewindDebug)
+	{
+		CurrentSample.DrawDebug(Shape, FColor::Red);
+		Sample.DrawDebug(Shape, FColor::Green);
+	}
 
 	return Success;
 }

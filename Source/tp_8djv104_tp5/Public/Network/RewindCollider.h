@@ -27,4 +27,7 @@ public:
 
 	/// Interpolates between the given instances for the given timestamp
 	static FRewindCollider Interpolate(const FRewindCollider& A, const FRewindCollider& B, float Timestamp);
+
+	/// Draws a debug shape of the given color
+	void DrawDebug(const UShapeComponent* Shape, FColor Color) const;
 };
