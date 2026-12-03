@@ -21,7 +21,7 @@ class TP_8DJV104_TP5_API UServerRewindableComponent : public UActorComponent
 	mutable TWeakObjectPtr<UShapeComponent> ShapeComponent;
 
 	/// Maximum amount of seconds the rewind information is stored
-	UPROPERTY(EditAnywhere, Category=Rewind, meta=(ClampMin=0.1f))
+	UPROPERTY(EditDefaultsOnly, Category=Rewind, meta=(ClampMin=0.1f))
 	double MaxRewindTime;
 
 	void UpdateRewind();
