@@ -25,7 +25,7 @@ class TP_8DJV104_TP5_API UServerRewindableComponent : public UActorComponent
 	double MaxRewindTime;
 
 	/// Defines if the component draws the rewind debugging shapes
-	UPROPERTY(EditDefaultsOnly, Category=Rewind)
+	UPROPERTY(EditAnywhere, Category=Rewind)
 	bool bDrawRewindDebug;
 
 	void UpdateRewind();

@@ -11,6 +11,9 @@ class TP_8DJV104_TP5_API AHeroCharacterBase : public ACharacter
 {
 	GENERATED_BODY()
 
+	UPROPERTY(EditAnywhere, Category=Rewind)
+	bool bEnableRewind;
+	
 	// NOTE: Due to the hero being able to be an AI, it is important to give the start and end,
 	// instead of the start and direction
 

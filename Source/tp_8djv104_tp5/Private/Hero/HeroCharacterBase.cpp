@@ -38,34 +38,21 @@ void AHeroCharacterBase::ProcessFireHit(
 		return;
 	}
 
-	const auto Rewind = HitActor->FindComponentByClass<UServerRewindableComponent>();
-
-	if (!Rewind)
-	{
-		UE_LOGF(
-			LogHit,
-			Warning,
-			"Could not find the component '%ls' on the actor '%ls'.",
-			*UServerRewindableComponent::StaticClass()->GetName(),
-			*HitActor->GetName()
-		);
-		return;
-	}
-
 	// Is origin position legit?
-	// Was the shot from the future?
-	if (!Rewind->IsWithinRange(Timestamp))
+	const auto CurrentLocation = GetActorLocation();
+	
+	if (FVector::Distance(CurrentLocation, Start) > 500)
 	{
 		UE_LOG(
 			LogHit,
-			Display,
-			TEXT("Hit was triggered outside of the available rewind range.")
+			Warning,
+			TEXT("Source is too far from given start.")
 		);
 		return;
 	}
 
-	// Was truly a hit?
-	const auto bWasHit = Rewind->Query(Timestamp, [this, Start, End, HitActor](auto& Shape)
+	auto bWasHit = false;
+	const auto Test = [this, Start, End, HitActor]()
 	{
 		const auto World = GetWorld();
 		check(World);
@@ -95,7 +82,43 @@ void AHeroCharacterBase::ProcessFireHit(
 			return false;
 
 		return true;
-	});
+	};
+
+	if (bEnableRewind)
+	{
+		const auto Rewind = HitActor->FindComponentByClass<UServerRewindableComponent>();
+
+		if (!Rewind)
+		{
+			UE_LOGF(
+				LogHit,
+				Warning,
+				"Could not find the component '%ls' on the actor '%ls'.",
+				*UServerRewindableComponent::StaticClass()->GetName(),
+				*HitActor->GetName()
+			);
+			return;
+		}
+
+		// Was the shot from the future?
+		if (!Rewind->IsWithinRange(Timestamp))
+		{
+			UE_LOG(
+				LogHit,
+				Display,
+				TEXT("Hit was triggered outside of the available rewind range.")
+			);
+			return;
+		}
+
+		// Was truly a hit?
+		bWasHit = Rewind->Query(Timestamp, [Test](auto& Shape)
+		{
+			return Test.operator()();
+		});
+	}
+	else
+		bWasHit = Test.operator()();
 
 	if (!bWasHit)
 	{
@@ -130,6 +153,7 @@ void AHeroCharacterBase::ProcessFireHit(
 AHeroCharacterBase::AHeroCharacterBase()
 {
 	PrimaryActorTick.bCanEverTick = true;
+	bEnableRewind = true;
 
 	const auto Rewind = CreateDefaultSubobject<UServerRewindableComponent>(TEXT("Rewind"));
 }
