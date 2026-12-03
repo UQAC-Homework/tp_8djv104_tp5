@@ -37,6 +37,9 @@ public:
 	virtual void BeginPlay() override;
 	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
+	/// Checks if the given timestamp is within the range of the recorded history
+	bool IsWithinRange(const double Timestamp) const;
+
 	/// Queries the given test at the given timestamp
 	bool Query(const double Timestamp, const TFunctionRef<bool(UShapeComponent&)>& Test) const;
 };

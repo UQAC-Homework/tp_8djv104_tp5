@@ -125,7 +125,26 @@ void UServerRewindableComponent::EndPlay(const EEndPlayReason::Type EndPlayReaso
 	Super::EndPlay(EndPlayReason);
 }
 
-bool UServerRewindableComponent::Query(const double Timestamp, const TFunctionRef<void(UShapeComponent&)>& Test) const
+bool UServerRewindableComponent::IsWithinRange(const double Timestamp) const
+{
+	if (Buffer.Num() == 0)
+		return false;
+
+	const auto& Latest = Buffer[0];
+
+	// Too in Future
+	if (Timestamp > Latest.Timestamp)
+		return false;
+
+	const auto Oldest = Buffer[Buffer.Num() - 1];
+
+	// Too in Past
+	if (Timestamp < Oldest.Timestamp)
+		return false;
+
+	return true;
+}
+
 bool UServerRewindableComponent::Query(const double Timestamp, const TFunctionRef<bool(UShapeComponent&)>& Test) const
 {
 	const auto Owner = GetOwner();
